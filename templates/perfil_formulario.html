@@ -1,0 +1,73 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+    {{ 'Editar Perfil' if perfil else 'Nuevo Perfil' }}
+{% endblock %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item"><a href="/perfil" class="text-decoration-none text-secondary">Perfiles</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ 'Editar' if perfil else 'Nuevo' }}</li>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 rounded-3">
+            <div class="card-header bg-white border-bottom py-3">
+                <h5 class="card-title mb-0 fw-bold text-dark">
+                    <i class="fas {{ 'fa-edit text-warning' if perfil else 'fa-plus-circle text-primary' }} me-2"></i>
+                    {{ 'Modificar Perfil Existente' if perfil else 'Registrar Nuevo Perfil' }}
+                </h5>
+            </div>
+            <div class="card-body p-4">
+                
+                {# Definimos la URL de acción dinámicamente #}
+                <form action="{{ url_for('actualizar_perfil', id=perfil.id) if perfil else url_for('guardar_perfil') }}" method="POST">
+                    
+                    <div class="mb-4">
+                        <label for="strNombrePerfil" class="form-label fw-medium text-secondary">Nombre del Perfil</label>
+                        <input type="text" 
+                               class="form-control form-control-lg border-2" 
+                               id="strNombrePerfil" 
+                               name="strNombrePerfil" 
+                               value="{{ perfil.strNombrePerfil if perfil else '' }}" 
+                               placeholder="Ej: Administrador, Vendedor, Auditor..."
+                               required>
+                        <div class="form-text">Este nombre se mostrará en la lista de asignación de usuarios.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="form-check form-switch p-3 border rounded-3 bg-light">
+                            <input class="form-check-input ms-0 me-3" 
+                                   type="checkbox" 
+                                   role="switch" 
+                                   id="bitAdministrador" 
+                                   name="bitAdministrador" 
+                                   {{ 'checked' if perfil and perfil.bitAdministrador == 1 else '' }}>
+                            <label class="form-check-label fw-bold text-dark" for="bitAdministrador">
+                                <i class="fas fa-user-shield me-1 text-danger"></i> ¿Es Administrador (Super Usuario)?
+                            </label>
+                            <p class="small text-muted mb-0 mt-1 ms-4">
+                                <strong>Cuidado:</strong> Activar esta opción otorga acceso total a todos los módulos, ignorando los permisos individuales.
+                            </p>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a href="/perfil" class="btn btn-light px-4">
+                            <i class="fas fa-arrow-left me-2"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary px-5 fw-bold shadow-sm">
+                            <i class="fas fa-save me-2"></i> {{ 'Actualizar Cambios' if perfil else 'Guardar Perfil' }}
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+# Entornos virtuales
+venv/
+env/
+
+# Archivos compilados de Python
+__pycache__/
+*.pyc
+
+# Variables de entorno y secretos
+.env
+
+# Base de datos local (si usas SQLite)
+*.db

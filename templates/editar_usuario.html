@@ -1,0 +1,86 @@
+{% extends "layout.html" %}
+
+{% block title %}Editar Usuario{% endblock %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item">Seguridad</li>
+    <li class="breadcrumb-item"><a href="/usuarios">Usuarios</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Editar</li>
+{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mx-auto" style="max-width: 800px;">
+    <div class="card-header bg-warning text-dark fw-bold">
+        Modificar Usuario: {{ usuario.strNombreUsuario }}
+    </div>
+    <div class="card-body">
+        <form action="/usuario/actualizar/{{ usuario.id }}" method="POST" class="row g-3" id="formEditarUsuario">
+            
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Nombre de Usuario:</label>
+                <input type="text" name="strNombreUsuario" class="form-control" value="{{ usuario.strNombreUsuario }}" required>
+            </div>
+            
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Correo:</label>
+                <input type="email" name="strCorreo" class="form-control" value="{{ usuario.strCorreo }}" required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Número de Celular:</label>
+                <input type="tel" name="strNumeroCelular" class="form-control" value="{{ usuario.strNumeroCelular if usuario.strNumeroCelular else '' }}" pattern="[0-9]+" title="Solo se permiten números" required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Nueva Contraseña:</label>
+                <input type="password" name="strPassword" id="strPassword" class="form-control" placeholder="Deja en blanco para no cambiar">
+            </div>
+            
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Confirmar Nueva Contraseña:</label>
+                <input type="password" name="strPasswordConfirm" id="strPasswordConfirm" class="form-control" placeholder="Deja en blanco para no cambiar">
+            </div>
+            
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Perfil:</label>
+                <select name="idPerfil" class="form-select" required>
+                    {% for p in perfiles %}
+                        <option value="{{ p.id }}" {% if p.id == usuario.idPerfil %}selected{% endif %}>
+                            {{ p.strNombrePerfil }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Estado de Acceso:</label>
+                <select name="idEstadoUsuario" class="form-select" required>
+                    <option value="1" {% if usuario.idEstadoUsuario == 1 %}selected{% endif %}>Activo (Permitir Login)</option>
+                    <option value="0" {% if usuario.idEstadoUsuario == 0 %}selected{% endif %}>Inactivo (Bloquear)</option>
+                </select>
+            </div>
+            
+            <div class="col-12 text-end mt-4">
+                <a href="/usuarios" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-warning fw-bold">Guardar Cambios</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.getElementById('formEditarUsuario').addEventListener('submit', function(event) {
+    let password = document.getElementById('strPassword').value;
+    let confirmPassword = document.getElementById('strPasswordConfirm').value;
+
+    // Solo validamos si el usuario escribió algo en alguno de los campos de contraseña
+    if (password !== "" || confirmPassword !== "") {
+        if (password !== confirmPassword) {
+            // Evita que el formulario haga el POST a la base de datos
+            event.preventDefault();
+            alert('Las contraseñas no coinciden. Por favor, verifícalas.');
+        }
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block title %}{{ nombre_modulo }}{% endblock %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item">{{ menu_padre }}</li>
+    <li class="breadcrumb-item active">{{ nombre_modulo }}</li>
+{% endblock %}
+
+{% block content %}
+<div class="container text-center py-5">
+    <h2>Módulo: {{ nombre_modulo }}</h2>
+    <p class="text-muted">Esta es una pantalla estática para fines de demostración de UI.</p>
+    
+    <div class="mt-4">
+        <button class="btn btn-success mx-1">Agregar</button>
+        <button class="btn btn-info mx-1 text-white">Consultar</button>
+        <button class="btn btn-warning mx-1">Editar</button>
+        <button class="btn btn-danger mx-1">Eliminar</button>
+        <button class="btn btn-secondary mx-1">Detalle</button>
+    </div>
+</div>
+{% endblock %}

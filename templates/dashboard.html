@@ -1,0 +1,93 @@
+{% extends "layout.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+{% endblock %}
+
+{% block content %}
+<div class="row mb-4 mt-2">
+    <div class="col-12">
+        <div class="card bg-primary text-white shadow-sm border-0 rounded-3">
+            <div class="card-body p-4 d-flex align-items-center justify-content-between">
+                <div>
+                    <h2 class="fw-bold mb-2">¡Bienvenido de nuevo, {{ session.get('usuario', 'Usuario') }}! <i class="fas fa-hand-sparkles text-warning ms-2"></i></h2>
+                    <p class="mb-0 text-white-50 fs-5">Panel de control principal del Sistema Corporativo.</p>
+                </div>
+                <div class="d-none d-md-block opacity-50">
+                    <i class="fas fa-chart-line fa-4x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <p class="text-muted">
+            <i class="fas fa-info-circle me-1 text-primary"></i> Usa el menú superior o los accesos rápidos a continuación para navegar por los módulos a los que tienes acceso. Si falta alguno, contacta al administrador.
+        </p>
+    </div>
+</div>
+
+<div class="row g-4">
+    
+    {% if tiene_permiso('Usuarios', 'bitConsulta') %}
+    <div class="col-md-4 col-sm-6">
+        <div class="card border-0 shadow-sm h-100 hover-elevate transition-all">
+            <div class="card-body text-center p-4">
+                <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 65px; height: 65px;">
+                    <i class="fas fa-users fs-3"></i>
+                </div>
+                <h5 class="fw-bold text-dark">Gestión de Usuarios</h5>
+                <p class="text-muted small mb-3">Administra los accesos, cuentas y datos del personal del sistema.</p>
+                <a href="/usuarios" class="btn btn-outline-primary btn-sm rounded-pill px-4 fw-medium">Ir a Usuarios</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if tiene_permiso('Modulo', 'bitConsulta') %}
+    <div class="col-md-4 col-sm-6">
+        <div class="card border-0 shadow-sm h-100 hover-elevate transition-all">
+            <div class="card-body text-center p-4">
+                <div class="bg-success bg-opacity-10 text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 65px; height: 65px;">
+                    <i class="fas fa-cubes fs-3"></i>
+                </div>
+                <h5 class="fw-bold text-dark">Módulos del Sistema</h5>
+                <p class="text-muted small mb-3">Configura las secciones, menús y apartados disponibles.</p>
+                <a href="/modulo" class="btn btn-outline-success btn-sm rounded-pill px-4 fw-medium">Ir a Módulos</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if tiene_permiso('Principal 1', 'bitConsulta') %}
+    <div class="col-md-4 col-sm-6">
+        <div class="card border-0 shadow-sm h-100 hover-elevate transition-all">
+            <div class="card-body text-center p-4">
+                <div class="bg-warning bg-opacity-10 text-warning rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 65px; height: 65px;">
+                    <i class="fas fa-book-open fs-3"></i>
+                </div>
+                <h5 class="fw-bold text-dark">Documentación</h5>
+                <p class="text-muted small mb-3">Consulta la información y registros operativos de Principal 1.</p>
+                <a href="/seguridad/principal-1" class="btn btn-outline-warning text-dark border-warning btn-sm rounded-pill px-4 fw-medium">Ver Documentación</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+<style>
+    .hover-elevate:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
+        border-bottom: 3px solid #003366 !important;
+    }
+    .transition-all {
+        transition: all 0.3s ease-in-out;
+    }
+</style>
+{% endblock %}

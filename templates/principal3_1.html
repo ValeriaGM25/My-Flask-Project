@@ -1,0 +1,158 @@
+{% extends "layout.html" %}
+{% block title %}Principal 3.1 - Frontend (Mockup){% endblock %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item">Seguridad</li>
+    <li class="breadcrumb-item">Principal 3</li>
+    <li class="breadcrumb-item active">Principal 3.1</li>
+{% endblock %}
+
+{% block content %}
+<div class="alert alert-success shadow-sm border-0 rounded-4 mb-4 d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center">
+        <i class="fas fa-desktop fa-3x text-success me-4"></i> 
+        <div>
+            <h5 class="fw-bold mb-1">Vistas Dinámicas (Frontend)</h5>
+            <p class="mb-0 text-dark">En este proyecto, estamos combinando la potencia de <strong>Bootstrap 5</strong> para el diseño visual y <strong>FontAwesome</strong> para la iconografía, logrando una interfaz moderna y adaptable.</p>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center flex-wrap mb-4 gap-3">
+    <h2 class="fw-bold text-secondary mb-0">
+        <i class="fas fa-paint-roller me-2"></i> Gestión de Recursos UI <span class="badge bg-secondary fs-6 ms-2">Demostración</span>
+    </h2>
+    
+    <div class="d-flex gap-2">
+        <div class="input-group shadow-sm">
+            <input type="text" class="form-control" placeholder="Buscar librería..." readonly onclick="alert('Esta es una vista de demostración. La búsqueda está desactivada.')">
+            <button class="btn btn-outline-secondary bg-white" type="button"><i class="fas fa-search"></i></button>
+        </div>
+        
+        <button class="btn btn-primary shadow-sm text-nowrap" type="button" data-bs-toggle="modal" data-bs-target="#modalFrontendMockup">
+            <i class="fas fa-plus me-1"></i> Nueva Librería
+        </button>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light text-secondary border-bottom">
+                    <tr>
+                        <th class="py-3 px-4">ID</th>
+                        <th class="py-3 px-4">Nombre de la Librería</th>
+                        <th class="py-3 px-4">Tipo de Recurso</th>
+                        <th class="py-3 px-4">Estado</th>
+                        <th class="py-3 px-4 text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="border-bottom">
+                        <td class="px-4 fw-bold text-muted">1</td>
+                        <td class="px-4 fw-bold text-dark">Bootstrap 5</td>
+                        <td class="px-4 text-muted">Framework CSS / Componentes</td>
+                        <td class="px-4"><span class="badge bg-success bg-opacity-10 text-success border border-success rounded-pill px-3">En Uso</span></td>
+                        <td class="px-4 text-center">
+                            <button class="btn btn-sm btn-outline-primary shadow-sm me-1" data-bs-toggle="modal" data-bs-target="#modalFrontendMockup" title="Editar (Demo)">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger shadow-sm" onclick="alert('Acción de demostración: En un sistema real, esto eliminaría la librería.')" title="Borrar (Demo)">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr class="border-bottom">
+                        <td class="px-4 fw-bold text-muted">2</td>
+                        <td class="px-4 fw-bold text-dark">FontAwesome</td>
+                        <td class="px-4 text-muted">Iconografía Vectorial</td>
+                        <td class="px-4"><span class="badge bg-success bg-opacity-10 text-success border border-success rounded-pill px-3">En Uso</span></td>
+                        <td class="px-4 text-center">
+                            <button class="btn btn-sm btn-outline-primary shadow-sm me-1" data-bs-toggle="modal" data-bs-target="#modalFrontendMockup" title="Editar (Demo)">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger shadow-sm" onclick="alert('Acción de demostración: En un sistema real, esto eliminaría la librería.')" title="Borrar (Demo)">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 fw-bold text-muted">3</td>
+                        <td class="px-4 fw-bold text-dark">Jinja2</td>
+                        <td class="px-4 text-muted">Motor de Plantillas HTML</td>
+                        <td class="px-4"><span class="badge bg-success bg-opacity-10 text-success border border-success rounded-pill px-3">En Uso</span></td>
+                        <td class="px-4 text-center">
+                            <button class="btn btn-sm btn-outline-primary shadow-sm me-1" data-bs-toggle="modal" data-bs-target="#modalFrontendMockup" title="Editar (Demo)">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger shadow-sm" onclick="alert('Acción de demostración: En un sistema real, esto eliminaría la librería.')" title="Borrar (Demo)">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<nav aria-label="Navegación de páginas de demostración">
+    <ul class="pagination justify-content-end">
+        <li class="page-item disabled">
+            <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Anterior</a>
+        </li>
+        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+        <li class="page-item disabled">
+            <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Siguiente</a>
+        </li>
+    </ul>
+</nav>
+
+<div class="modal fade" id="modalFrontendMockup" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header bg-light border-bottom-0">
+                <h5 class="modal-title fw-bold">Configuración de Librería UI (Demo)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="#" onsubmit="alert('¡Librería simulada guardada con éxito!'); $('#modalFrontendMockup').modal('hide'); return false;">
+                <div class="modal-body p-4">
+                    <div class="alert alert-success bg-opacity-10 text-success border-success py-2" role="alert">
+                        <i class="fas fa-palette me-2"></i> Vista previa interactiva. Los cambios son solo visuales.
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Nombre de la Librería</label>
+                        <input type="text" class="form-control" placeholder="Ej: Animate.css, SweetAlert2..." required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Tipo de Recurso</label>
+                        <select class="form-select" required>
+                            <option value="">Seleccione el tipo...</option>
+                            <option value="css">Framework / Hoja de Estilos (CSS)</option>
+                            <option value="js">Librería de Interactividad (JS)</option>
+                            <option value="fonts">Iconografía / Tipografía</option>
+                            <option value="templates">Motor de Plantillas</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Estado de Inclusión</label>
+                        <select class="form-select">
+                            <option value="en_uso">En Uso (Implementado)</option>
+                            <option value="evaluacion">En Evaluación (Pruebas)</option>
+                            <option value="obsoleto">Obsoleto (Por remover)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0 bg-light">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

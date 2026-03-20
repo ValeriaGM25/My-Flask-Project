@@ -1,0 +1,242 @@
+{% extends "layout.html" %}
+
+{% block title %}Gestión de Módulos{% endblock %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item">Seguridad</li>
+    <li class="breadcrumb-item active" aria-current="page">Módulos</li>
+{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 rounded-4 mb-4 overflow-hidden">
+    <div class="card-header bg-white p-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <h4 class="mb-0 fw-bold text-dark">Módulos del Sistema</h4>
+        
+        <div class="d-flex gap-2">
+            <div class="input-group shadow-sm">
+                <input type="text" id="buscadorModulos" class="form-control" placeholder="Buscar módulo..." onkeyup="filtrarTabla()">
+                <button class="btn btn-outline-secondary bg-light" type="button" disabled>
+                    <i class="fas fa-search text-muted"></i>
+                </button>
+            </div>
+
+            <button type="button" class="btn btn-primary shadow-sm rounded-pill px-4 fw-bold text-nowrap" data-bs-toggle="modal" data-bs-target="#nuevoModuloModal">
+                <i class="fas fa-plus-circle me-1"></i> Nuevo Módulo
+            </button>
+        </div>
+    </div>
+
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="tablaModulos">
+                <thead class="table-light text-secondary border-bottom">
+                    <tr>
+                        <th class="ps-4 py-3">Nombre del Módulo</th>
+                        <th class="text-end pe-4 py-3">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpoTablaModulos">
+                    {% for m in modulos %}
+                    <tr class="border-bottom fila-modulo">
+                        <td class="ps-4 fw-medium text-dark py-3 col-nombre">
+                            <i class="fas fa-cube text-primary text-opacity-50 me-2"></i> {{ m.strNombreModulo }}
+                        </td>
+                        <td class="text-end pe-4">
+                            <button class="btn btn-sm btn-outline-primary shadow-sm me-2" onclick="abrirEditarModal('{{ m.id }}', '{{ m.strNombreModulo }}')">
+                                <i class="fas fa-edit"></i> Editar
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger shadow-sm" onclick="eliminarModulo('{{ m.id }}', this)">
+                                <i class="fas fa-trash-alt"></i> Borrar
+                            </button>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr id="filaSinDatosOriginal">
+                        <td colspan="2" class="text-center py-5 text-muted">
+                            <h5 class="fw-light text-dark mt-3">No hay módulos registrados</h5>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    <tr id="filaSinResultados" style="display: none;">
+                        <td colspan="2" class="text-center py-5 text-muted">
+                            <i class="fas fa-search fa-2x text-muted opacity-50 mb-3"></i>
+                            <h5 class="fw-light text-dark">No se encontraron coincidencias</h5>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="card-footer bg-white border-top p-3 d-flex justify-content-between align-items-center">
+        <span class="text-muted small" id="infoPaginacion">Mostrando <span id="rangoInicio">0</span> al <span id="rangoFin">0</span> de <span id="totalRegistros">0</span> registros</span>
+        <nav aria-label="Navegación de módulos">
+            <ul class="pagination pagination-sm mb-0" id="paginacionModulos">
+                </ul>
+        </nav>
+    </div>
+</div>
+
+<div class="modal fade" id="nuevoModuloModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header bg-light border-bottom-0">
+                <h5 class="modal-title fw-bold">Registrar Nuevo Módulo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="/modulo/guardar" method="POST">
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Nombre del Módulo</label>
+                        <input type="text" name="nombre_modulo" class="form-control" placeholder="Ej: Ventas, Reportes..." required>
+                        <div class="form-text text-muted">Este nombre aparecerá en la configuración de permisos.</div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0 bg-light">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm">Guardar Módulo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="editarModuloModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header bg-light border-bottom-0">
+                <h5 class="modal-title fw-bold">Editar Módulo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="/modulo/actualizar" method="POST">
+                <div class="modal-body p-4">
+                    <input type="hidden" name="id_modulo" id="edit_id_modulo">
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Nombre del Módulo</label>
+                        <input type="text" name="nombre_modulo" id="edit_nombre_modulo" class="form-control" required>
+                        <div class="form-text text-muted">Asegúrate de actualizar también tu layout.html si cambias un nombre estático.</div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0 bg-light">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm">Actualizar Módulo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+// --- Funciones del CRUD Original ---
+function eliminarModulo(id, btnElement) {
+    if(confirm('¿Estás seguro de eliminar este módulo? Se borrarán también los permisos asociados.')) {
+        fetch('/modulo/eliminar/' + id, { method: 'POST' })
+        .then(response => response.json())
+        .then(data => {
+            if(data.success) {
+                location.reload();
+            } else {
+                alert('Error: ' + data.message);
+            }
+        });
+    }
+}
+
+function abrirEditarModal(id, nombre) {
+    document.getElementById('edit_id_modulo').value = id;
+    document.getElementById('edit_nombre_modulo').value = nombre;
+    var modal = new bootstrap.Modal(document.getElementById('editarModuloModal'));
+    modal.show();
+}
+
+// --- Nueva Lógica de Búsqueda y Paginación ---
+const filasPorPagina = 5; // Cantidad de registros por página
+let paginaActual = 1;
+let filasTotales = [];
+let filasVisibles = [];
+
+document.addEventListener("DOMContentLoaded", () => {
+    filasTotales = Array.from(document.querySelectorAll('.fila-modulo'));
+    filasVisibles = [...filasTotales];
+    renderizarTabla();
+});
+
+function filtrarTabla() {
+    let input = document.getElementById("buscadorModulos").value.toLowerCase();
+    
+    filasVisibles = filasTotales.filter(fila => {
+        let textoColumna = fila.querySelector(".col-nombre").textContent.toLowerCase();
+        return textoColumna.includes(input);
+    });
+
+    paginaActual = 1;
+    renderizarTabla();
+}
+
+function renderizarTabla() {
+    filasTotales.forEach(fila => fila.style.display = "none");
+    
+    const msjVacio = document.getElementById("filaSinResultados");
+    if(filasVisibles.length === 0 && filasTotales.length > 0) {
+        msjVacio.style.display = "table-row";
+    } else {
+        msjVacio.style.display = "none";
+    }
+
+    let inicio = (paginaActual - 1) * filasPorPagina;
+    let fin = inicio + filasPorPagina;
+    let filasPaginaActual = filasVisibles.slice(inicio, fin);
+
+    filasPaginaActual.forEach(fila => fila.style.display = "table-row");
+
+    actualizarInfoPaginacion(inicio, filasPaginaActual.length);
+    dibujarBotonesPaginacion();
+}
+
+function actualizarInfoPaginacion(inicio, cantidadMostrada) {
+    if(filasVisibles.length === 0) {
+        document.getElementById("rangoInicio").textContent = "0";
+        document.getElementById("rangoFin").textContent = "0";
+    } else {
+        document.getElementById("rangoInicio").textContent = inicio + 1;
+        document.getElementById("rangoFin").textContent = inicio + cantidadMostrada;
+    }
+    document.getElementById("totalRegistros").textContent = filasVisibles.length;
+}
+
+function dibujarBotonesPaginacion() {
+    const ul = document.getElementById("paginacionModulos");
+    ul.innerHTML = ""; 
+    
+    let totalPaginas = Math.ceil(filasVisibles.length / filasPorPagina);
+    
+    if(totalPaginas <= 1) return;
+
+    let btnAnterior = document.createElement("li");
+    btnAnterior.className = `page-item ${paginaActual === 1 ? 'disabled' : ''}`;
+    btnAnterior.innerHTML = `<a class="page-link" href="#" onclick="cambiarPagina(${paginaActual - 1}); return false;">Anterior</a>`;
+    ul.appendChild(btnAnterior);
+
+    for(let i = 1; i <= totalPaginas; i++) {
+        let li = document.createElement("li");
+        li.className = `page-item ${paginaActual === i ? 'active' : ''}`;
+        li.innerHTML = `<a class="page-link" href="#" onclick="cambiarPagina(${i}); return false;">${i}</a>`;
+        ul.appendChild(li);
+    }
+
+    let btnSiguiente = document.createElement("li");
+    btnSiguiente.className = `page-item ${paginaActual === totalPaginas ? 'disabled' : ''}`;
+    btnSiguiente.innerHTML = `<a class="page-link" href="#" onclick="cambiarPagina(${paginaActual + 1}); return false;">Siguiente</a>`;
+    ul.appendChild(btnSiguiente);
+}
+
+function cambiarPagina(nuevaPagina) {
+    let totalPaginas = Math.ceil(filasVisibles.length / filasPorPagina);
+    if(nuevaPagina >= 1 && nuevaPagina <= totalPaginas) {
+        paginaActual = nuevaPagina;
+        renderizarTabla();
+    }
+}
+</script>
+{% endblock %}

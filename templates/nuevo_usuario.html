@@ -1,0 +1,126 @@
+{% extends "layout.html" %}
+
+{% block title %}Nuevo Usuario{% endblock %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item">Seguridad</li>
+    <li class="breadcrumb-item"><a href="/usuarios">Usuarios</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Registrar</li>
+{% endblock %}
+
+{% block content %}
+<div class="card shadow-lg border-0 rounded-lg mx-auto" style="max-width: 800px;">
+    <div class="card-header bg-primary text-white text-center py-3 rounded-top">
+        <h4 class="mb-0 fw-bold"><i class="fas fa-user-plus me-2"></i> Registrar Nuevo Usuario</h4>
+    </div>
+    
+    <div class="card-body p-4 p-md-5">
+        <p class="text-muted mb-4 text-center">Completa los siguientes campos para dar de alta a un nuevo usuario en el sistema.</p>
+        
+        <form action="/usuario/guardar" method="POST" class="row g-4" id="formNuevoUsuario">
+            
+            <div class="col-md-6">
+                <label class="form-label fw-bold text-secondary">Nombre de Usuario:</label>
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-light border-end-0"><i class="fas fa-user text-primary"></i></span>
+                    <input type="text" name="strNombreUsuario" class="form-control border-start-0" placeholder="Ej. Juan Perez" required>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <label class="form-label fw-bold text-secondary">Correo Electrónico:</label>
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-light border-end-0"><i class="fas fa-envelope text-primary"></i></span>
+                    <input type="email" name="strCorreo" class="form-control border-start-0" placeholder="ejemplo@correo.com" required>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-bold text-secondary">Número de Celular:</label>
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-light border-end-0"><i class="fas fa-phone text-primary"></i></span>
+                    <input type="tel" name="strNumeroCelular" class="form-control border-start-0" placeholder="Ej. 5512345678" pattern="[0-9]+" title="Solo se permiten números" required>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <label class="form-label fw-bold text-secondary">Contraseña:</label>
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-light border-end-0"><i class="fas fa-lock text-primary"></i></span>
+                    <input type="password" name="strPassword" id="strPassword" class="form-control border-start-0" placeholder="Escribe una contraseña segura" required>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <label class="form-label fw-bold text-secondary">Confirmar Contraseña:</label>
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-light border-end-0"><i class="fas fa-check-circle text-primary"></i></span>
+                    <input type="password" name="strPasswordConfirm" id="strPasswordConfirm" class="form-control border-start-0" placeholder="Repite la contraseña" required>
+                    
+                    <div class="invalid-feedback">
+                        Las contraseñas no coinciden. Verifícalas.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <label class="form-label fw-bold text-secondary">Perfil de Acceso:</label>
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-light border-end-0"><i class="fas fa-id-badge text-primary"></i></span>
+                    <select name="idPerfil" class="form-select border-start-0" required>
+                        <option value="" disabled selected>Seleccione un perfil...</option>
+                        {% for perfil in perfiles %}
+                            <option value="{{ perfil.id }}">{{ perfil.strNombrePerfil }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-bold text-secondary">Estatus:</label>
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-light border-end-0"><i class="fas fa-toggle-on text-primary"></i></span>
+                    <select name="idEstadoUsuario" class="form-select border-start-0" required>
+                        <option value="1" selected>Activo (Permitir Login)</option>
+                        <option value="0">Inactivo (Bloquear)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <hr class="mt-5 mb-2 text-muted">
+            
+            <div class="col-12 d-flex justify-content-end gap-2">
+                <a href="/usuarios" class="btn btn-light border shadow-sm px-4">
+                    <i class="fas fa-times me-1"></i> Cancelar
+                </a>
+                <button type="submit" class="btn btn-primary shadow-sm px-4 fw-bold">
+                    <i class="fas fa-save me-1"></i> Guardar Usuario
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// Validación visual sin alertas molestas
+document.getElementById('formNuevoUsuario').addEventListener('submit', function(event) {
+    let passwordInput = document.getElementById('strPassword');
+    let confirmInput = document.getElementById('strPasswordConfirm');
+    
+    if (passwordInput.value !== confirmInput.value) {
+        event.preventDefault(); // Detiene el envío
+        confirmInput.classList.add('is-invalid'); // Pone el borde rojo y muestra el texto de error
+    } else {
+        confirmInput.classList.remove('is-invalid');
+    }
+});
+
+// Quitar la alerta roja en cuanto el usuario empiece a corregir la contraseña
+document.getElementById('strPasswordConfirm').addEventListener('input', function() {
+    this.classList.remove('is-invalid');
+});
+document.getElementById('strPassword').addEventListener('input', function() {
+    document.getElementById('strPasswordConfirm').classList.remove('is-invalid');
+});
+</script>
+{% endblock %}

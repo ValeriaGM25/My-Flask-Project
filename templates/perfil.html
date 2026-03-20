@@ -1,0 +1,162 @@
+{% extends "layout.html" %}
+
+{% block title %}Gestión de Perfiles{% endblock %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item active">Seguridad</li>
+    <li class="breadcrumb-item active" aria-current="page">Perfiles</li>
+{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 rounded-4 mb-4 overflow-hidden">
+    <div class="card-header bg-white p-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-3">
+        
+        <h4 class="mb-0 fw-bold text-dark">
+            Directorio de Perfiles
+        </h4>
+        
+        <div class="d-flex gap-2 align-items-center flex-wrap justify-content-md-end flex-grow-1">
+            
+            {% if search_term %}
+                <a href="/perfil" class="btn btn-sm btn-light border text-danger rounded-pill px-3 shadow-sm" title="Quitar búsqueda">
+                    <i class="fas fa-times-circle"></i> Limpiar búsqueda
+                </a>
+            {% endif %}
+
+            <button type="button" class="btn btn-outline-dark shadow-sm rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#filtroModal">
+                <i class="fas fa-search"></i> Buscar
+            </button>
+            
+            <a href="/perfil/nuevo" class="btn btn-primary shadow-sm text-nowrap fw-bold rounded-pill px-4">
+                + Nuevo Perfil
+            </a>
+        </div>
+    </div>
+
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-borderless table-hover align-middle mb-0">
+                <thead class="table-light text-secondary border-bottom">
+                    <tr>
+                        <th class="ps-4 py-3">Nombre del Perfil</th>
+                        <th class="py-3">Privilegios</th>
+                        <th class="text-end pe-4 py-3">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaPerfiles">
+                    {% for p in perfiles %}
+                    <tr class="border-bottom">
+                        <td class="ps-4 fw-medium text-dark py-3">{{ p.strNombrePerfil }}</td>
+                        <td>
+                            {% if p.bitAdministrador %}
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary rounded-pill px-3">Administrador</span>
+                            {% else %}
+                                <span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary rounded-pill px-3">Estándar</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end pe-4">
+                            <a href="/perfil/editar/{{ p.id }}" class="btn btn-sm btn-outline-primary shadow-sm me-1" title="Editar">
+                                <i class="fas fa-edit"></i> Editar
+                            </a>
+                            <button class="btn btn-sm btn-outline-danger shadow-sm" title="Borrar" onclick="eliminarPerfil({{ p.id }}, this)">
+                                <i class="fas fa-trash-alt"></i> Borrar
+                            </button>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3" class="text-center py-5 text-muted"> <h5 class="fw-light text-dark mt-3">No se encontraron perfiles</h5>
+                            <p class="mb-0 small">Prueba cambiando la búsqueda o registra un nuevo perfil.</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="card-footer bg-white p-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span class="text-muted small fw-medium">
+            Mostrando página {{ page }} de {{ total_pages }}
+        </span>
+        
+        <nav aria-label="Navegación de perfiles">
+            <ul class="pagination pagination-sm mb-0 shadow-sm">
+                <li class="page-item {% if page <= 1 %}disabled{% endif %}">
+                    <a class="page-link text-dark" href="/perfil?page={{ page - 1 }}&search={{ search_term }}">Anterior</a>
+                </li>
+                
+                {% for p in range(1, total_pages + 1) %}
+                <li class="page-item {% if page == p %}active{% endif %}">
+                    <a class="page-link {{ 'bg-dark border-dark text-white' if page == p else 'text-dark' }}" href="/perfil?page={{ p }}&search={{ search_term }}">{{ p }}</a>
+                </li>
+                {% endfor %}
+                
+                <li class="page-item {% if page >= total_pages %}disabled{% endif %}">
+                    <a class="page-link text-dark" href="/perfil?page={{ page + 1 }}&search={{ search_term }}">Siguiente</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>
+
+<div class="modal fade" id="filtroModal" tabindex="-1" aria-labelledby="filtroModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            
+            <div class="modal-header bg-light border-bottom-0 py-3">
+                <h5 class="modal-title fw-bold text-dark" id="filtroModalLabel">
+                    <i class="fas fa-search me-2 text-primary"></i>Buscar Perfil
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            
+            <form action="/perfil" method="GET">
+                <div class="modal-body px-4 py-4">
+                    <div class="mb-2">
+                        <label class="form-label fw-medium text-muted small mb-1">Nombre del perfil</label>
+                        <div class="input-group shadow-sm">
+                            <span class="input-group-text bg-white border-end-0">🔍</span>
+                            <input type="text" name="search" class="form-control border-start-0" value="{{ search_term }}" placeholder="Ej. Administrador...">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-footer border-top-0 bg-light py-3 d-flex justify-content-between">
+                    <a href="/perfil" class="btn btn-outline-secondary rounded-pill px-4">
+                        Limpiar
+                    </a>
+                    <button type="submit" class="btn btn-dark rounded-pill shadow-sm px-4">
+                        Buscar
+                    </button>
+                </div>
+            </form>
+            
+        </div>
+    </div>
+</div>
+
+<script>
+function eliminarPerfil(id, btnElement) {
+    if(confirm('¿Estás seguro de que deseas eliminar este perfil? (Asegúrate de que no haya usuarios usándolo)')) {
+        fetch('/perfil/eliminar/' + id, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if(data.success) {
+                let fila = btnElement.closest('tr');
+                fila.style.transition = "all 0.4s ease";
+                fila.style.opacity = "0";
+                fila.style.transform = "translateX(-20px)";
+                setTimeout(() => window.location.reload(), 400); 
+            } else {
+                alert('Error al eliminar el perfil: ' + data.message);
+            }
+        })
+        .catch(error => console.error('Error:', error));
+    }
+}
+</script>
+{% endblock %}

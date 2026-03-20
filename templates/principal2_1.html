@@ -1,0 +1,156 @@
+{% extends "layout.html" %}
+{% block title %}Principal 2.1 - Arquitectura MVC (Mockup){% endblock %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item">Seguridad</li>
+    <li class="breadcrumb-item">Principal 2</li>
+    <li class="breadcrumb-item active">Principal 2.1</li>
+{% endblock %}
+
+{% block content %}
+<div class="alert alert-info shadow-sm border-0 rounded-4 mb-4 d-flex align-items-center">
+    <i class="fas fa-sitemap fa-3x text-info me-4"></i> 
+    <div>
+        <h5 class="fw-bold mb-1">Arquitectura en Flask</h5>
+        <p class="mb-0 text-dark">Aunque Flask es flexible, generalmente se usa siguiendo el patrón <strong>Modelo-Vista-Controlador (MVC)</strong> para separar la lógica, los datos y la interfaz de usuario.</p>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center flex-wrap mb-4 gap-3">
+    <h2 class="fw-bold text-secondary mb-0">
+        <i class="fas fa-layer-group me-2"></i> Componentes del Sistema <span class="badge bg-secondary fs-6 ms-2">Demostración</span>
+    </h2>
+    
+    <div class="d-flex gap-2">
+        <div class="input-group shadow-sm">
+            <input type="text" class="form-control" placeholder="Buscar componente..." readonly onclick="alert('Esta es una vista de demostración. La búsqueda está desactivada.')">
+            <button class="btn btn-outline-secondary bg-white" type="button"><i class="fas fa-search"></i></button>
+        </div>
+        
+        <button class="btn btn-primary shadow-sm text-nowrap" type="button" data-bs-toggle="modal" data-bs-target="#modalArquitecturaMockup">
+            <i class="fas fa-plus me-1"></i> Nuevo Componente
+        </button>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light text-secondary border-bottom">
+                    <tr>
+                        <th class="py-3 px-4">ID</th>
+                        <th class="py-3 px-4">Capa (MVC)</th>
+                        <th class="py-3 px-4">Descripción / Tecnología</th>
+                        <th class="py-3 px-4">Estado</th>
+                        <th class="py-3 px-4 text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="border-bottom">
+                        <td class="px-4 fw-bold text-muted">1</td>
+                        <td class="px-4 fw-bold text-primary">Modelos</td>
+                        <td class="px-4 text-muted">La estructura de los datos (Tablas de MySQL)</td>
+                        <td class="px-4"><span class="badge bg-success bg-opacity-10 text-success border border-success rounded-pill px-3">Implementado</span></td>
+                        <td class="px-4 text-center">
+                            <button class="btn btn-sm btn-outline-primary shadow-sm me-1" data-bs-toggle="modal" data-bs-target="#modalArquitecturaMockup" title="Editar (Demo)">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger shadow-sm" onclick="alert('Acción de demostración: En un sistema real, esto eliminaría el registro.')" title="Borrar (Demo)">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr class="border-bottom">
+                        <td class="px-4 fw-bold text-muted">2</td>
+                        <td class="px-4 fw-bold text-info">Vistas (Templates)</td>
+                        <td class="px-4 text-muted">Lo que el usuario ve (HTML renderizado con Jinja2)</td>
+                        <td class="px-4"><span class="badge bg-success bg-opacity-10 text-success border border-success rounded-pill px-3">Implementado</span></td>
+                        <td class="px-4 text-center">
+                            <button class="btn btn-sm btn-outline-primary shadow-sm me-1" data-bs-toggle="modal" data-bs-target="#modalArquitecturaMockup" title="Editar (Demo)">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger shadow-sm" onclick="alert('Acción de demostración: En un sistema real, esto eliminaría el registro.')" title="Borrar (Demo)">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 fw-bold text-muted">3</td>
+                        <td class="px-4 fw-bold text-warning">Controladores (Rutas)</td>
+                        <td class="px-4 text-muted">La lógica principal que procesa las peticiones (<code>app.py</code>)</td>
+                        <td class="px-4"><span class="badge bg-success bg-opacity-10 text-success border border-success rounded-pill px-3">Implementado</span></td>
+                        <td class="px-4 text-center">
+                            <button class="btn btn-sm btn-outline-primary shadow-sm me-1" data-bs-toggle="modal" data-bs-target="#modalArquitecturaMockup" title="Editar (Demo)">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger shadow-sm" onclick="alert('Acción de demostración: En un sistema real, esto eliminaría el registro.')" title="Borrar (Demo)">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<nav aria-label="Navegación de páginas de demostración">
+    <ul class="pagination justify-content-end">
+        <li class="page-item disabled">
+            <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Anterior</a>
+        </li>
+        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+        <li class="page-item disabled">
+            <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Siguiente</a>
+        </li>
+    </ul>
+</nav>
+
+<div class="modal fade" id="modalArquitecturaMockup" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header bg-light border-bottom-0">
+                <h5 class="modal-title fw-bold">Gestión de Componente (Demo)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="#" onsubmit="alert('¡Componente simulado guardado con éxito!'); $('#modalArquitecturaMockup').modal('hide'); return false;">
+                <div class="modal-body p-4">
+                    <div class="alert alert-warning py-2" role="alert">
+                        <i class="fas fa-info-circle me-2"></i> Vista previa. No altera el código fuente de la app.
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Capa del Sistema</label>
+                        <select class="form-select" required>
+                            <option value="">Seleccione una capa...</option>
+                            <option value="modelo">Modelo (Datos)</option>
+                            <option value="vista">Vista (Frontend)</option>
+                            <option value="controlador">Controlador (Backend)</option>
+                            <option value="servicio">Servicio (API / Externo)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Descripción / Tecnología</label>
+                        <textarea class="form-control" rows="2" placeholder="Ej: Archivos HTML usando Jinja2..." required></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Estado</label>
+                        <select class="form-select">
+                            <option value="implementado">Implementado</option>
+                            <option value="en_desarrollo">En Desarrollo</option>
+                            <option value="planeado">Planeado</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0 bg-light">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends "layout.html" %}
+
+{% block title %}Configuración de Permisos{% endblock %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item text-secondary">Seguridad</li>
+    <li class="breadcrumb-item active" aria-current="page">Permisos Perfil</li>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-xl-10">
+        
+        <div class="card shadow-sm border-0 rounded-4 mb-4 overflow-hidden">
+            
+            <div class="card-header bg-white p-4 border-bottom d-flex align-items-center gap-2">
+                <i class="fas fa-shield-alt fs-4 text-primary"></i>
+                <h4 class="mb-0 fw-bold text-dark">Asignación de Permisos por Perfil</h4>
+            </div>
+
+            <div class="card-body p-4 bg-light bg-opacity-50">
+                
+                <form action="/permisos" method="GET" id="formSeleccionPerfil">
+                    <div class="row mb-4 align-items-end">
+                        <div class="col-md-6 col-lg-5">
+                            <label for="idPerfil" class="form-label fw-medium text-dark mb-2">Selecciona un Perfil:</label>
+                            <select name="id_perfil" id="idPerfil" class="form-select form-select-lg shadow-sm cursor-pointer" onchange="document.getElementById('formSeleccionPerfil').submit();">
+                                <option value="" class="text-muted">-- Selecciona un perfil --</option>
+                                {% for p in perfiles %}
+                                    <option value="{{ p.id }}" {% if p.id|string == id_perfil_sel|string %}selected{% endif %}>
+                                        {{ p.strNombrePerfil }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6 col-lg-7 text-muted small pb-2">
+                            Gestiona los accesos rápidos por fila usando el botón de acción al final de cada módulo.
+                        </div>
+                    </div>
+                </form>
+
+                {% if id_perfil_sel %}
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                    <form action="/permisos/guardar" method="POST">
+                        <input type="hidden" name="idPerfil" value="{{ id_perfil_sel }}">
+                        
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0" id="tablaPermisos">
+                                <thead class="table-light text-secondary border-bottom">
+                                    <tr>
+                                        <th class="ps-4 py-3 fw-medium">Módulo</th>
+                                        <th class="text-center py-3">Consultar</th>
+                                        <th class="text-center py-3">Detalle</th>
+                                        <th class="text-center py-3">Agregar</th>
+                                        <th class="text-center py-3">Editar</th>
+                                        <th class="text-center py-3">Eliminar</th>
+                                        <th class="text-center py-3 bg-light text-primary" title="Marcar/Desmarcar fila">
+                                            <i class="fas fa-bolt"></i>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for m in modulos %}
+                                    <tr class="border-bottom">
+                                        <td class="ps-4 fw-bold text-dark py-3">
+                                            <i class="fas fa-cube text-muted me-2 small"></i> {{ m.strNombreModulo }}
+                                        </td>
+                                        
+                                        <td class="text-center">
+                                            <div class="form-check form-switch d-inline-block">
+                                                <input class="form-check-input switch-permiso" type="checkbox" role="switch" name="consultar_{{ m.id }}" {% if m.id in permisos_actuales and permisos_actuales[m.id].bitConsulta %}checked{% endif %}>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="form-check form-switch d-inline-block">
+                                                <input class="form-check-input switch-permiso" type="checkbox" role="switch" name="detalle_{{ m.id }}" {% if m.id in permisos_actuales and permisos_actuales[m.id].bitDetalle %}checked{% endif %}>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="form-check form-switch d-inline-block">
+                                                <input class="form-check-input switch-permiso" type="checkbox" role="switch" name="agregar_{{ m.id }}" {% if m.id in permisos_actuales and permisos_actuales[m.id].bitAgregar %}checked{% endif %}>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="form-check form-switch d-inline-block">
+                                                <input class="form-check-input switch-permiso" type="checkbox" role="switch" name="editar_{{ m.id }}" {% if m.id in permisos_actuales and permisos_actuales[m.id].bitEditar %}checked{% endif %}>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="form-check form-switch d-inline-block">
+                                                <input class="form-check-input switch-permiso" type="checkbox" role="switch" name="eliminar_{{ m.id }}" {% if m.id in permisos_actuales and permisos_actuales[m.id].bitEliminar %}checked{% endif %}>
+                                            </div>
+                                        </td>
+                                        <td class="text-center bg-light bg-opacity-50">
+                                            <button type="button" class="btn btn-sm btn-outline-primary rounded-circle shadow-sm" 
+                                                    onclick="toggleFila(this)" title="Marcar/Desmarcar toda la fila">
+                                                <i class="fas fa-check-double"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="card-footer bg-white p-4 border-top d-flex justify-content-end gap-3">
+                            <a href="/dashboard" class="btn btn-light border px-4 fw-medium">Cancelar</a>
+                            <button type="submit" class="btn btn-success shadow-sm rounded-pill px-5 fw-bold text-white">
+                                <i class="fas fa-save me-2"></i> Guardar Permisos
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-hand-pointer fs-1 text-primary text-opacity-25 mb-3"></i>
+                    <h5 class="text-muted">Selecciona un perfil para editar permisos.</h5>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleFila(boton) {
+    // 1. Buscamos la fila (tr) donde está el botón
+    const fila = boton.closest('tr');
+    // 2. Obtenemos todos los switches de esa fila
+    const switches = fila.querySelectorAll('.switch-permiso');
+    // 3. Verificamos si al menos uno está apagado para decidir si prendemos todos o apagamos todos
+    const algunApagado = Array.from(switches).some(s => !s.checked);
+    
+    switches.forEach(s => {
+        s.checked = algunApagado;
+    });
+
+    // Cambiamos el estilo del botón momentáneamente para feedback visual
+    boton.classList.replace('btn-outline-primary', 'btn-primary');
+    setTimeout(() => boton.classList.replace('btn-primary', 'btn-outline-primary'), 200);
+}
+</script>
+
+<style>
+    .cursor-pointer { cursor: pointer; }
+    .form-check-input { width: 2.4em; height: 1.2em; cursor: pointer; }
+    .table-hover tbody tr:hover { background-color: rgba(0,0,0,.02); }
+</style>
+{% endblock %}
